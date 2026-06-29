@@ -1,6 +1,6 @@
 //
 //  AsgardBoxApp.swift
-//  AsgardBox
+//  AsgardBox para iOS
 //
 //  Created by Aldo Dell Uomini on 12/1/26.
 //
