@@ -13,23 +13,23 @@ import Foundation
 nonisolated public struct User: Codable, Sendable, Hashable, Identifiable {
 
     public var id = UUID().uuidString
-    let name: String
-    let surname: String
-    let chronicDiseases: String
-    let email: String
-    let cellPhone: String
-    let gender: String
-    let goals: String
-    var isAdministrator: Bool
-    var isStudent: Bool
-    var isTeacher: Bool
-    let medicalRestrictions: String
-    let medicaments: String
-    let objectives: String
-    let physicalCondition: String
-    let specialNeeds: String
-    let birthDate: String
-    var teachers: [String]
+    var name: String = ""
+    var surname: String = ""
+    var chronicDiseases: String = ""
+    var email: String = ""
+    var cellPhone: String = ""
+    var gender: String = ""
+    var goals: String = ""
+    var isAdministrator: Bool = false
+    var isStudent: Bool = true
+    var isTeacher: Bool = false
+    var medicalRestrictions: String = ""
+    var medicaments: String = ""
+    var objectives: String = ""
+    var physicalCondition: String = ""
+    var specialNeeds: String = ""
+    var birthDate: String = ""
+    var teachers: [String] = []
 
     static var userId: String? {
         Auth.auth().currentUser?.uid ?? nil
@@ -70,16 +70,20 @@ nonisolated public struct User: Codable, Sendable, Hashable, Identifiable {
                 doc,
                 error in
 
-                if !doc!.exists {
+                guard let doc = doc else {
+                    return
+                }
+
+                if !doc.exists {
                     result(nil)
                     return
                 }
 
                 if error == nil {
-                    if doc != nil {
-                        let user = try! doc!.data(as: User.self)
-                        result(user)
-                    }
+
+                    let user = try! doc.data(as: User.self)
+                    result(user)
+
                 }
 
             }
@@ -109,4 +113,19 @@ nonisolated public struct User: Codable, Sendable, Hashable, Identifiable {
 
     }
 
+    static func exists(id: String) async -> Bool {
+        var r = false
+        do {
+            r = try await Firestore.firestore()
+                .collection(Paths.Firestore.users)
+                .document(id)
+                .getDocument()
+                .exists
+
+        } catch let error {
+            print(error)
+        }
+
+        return r
+    }
 }

@@ -40,7 +40,7 @@ struct CoursesAppointments: View {
         ScrollView {
 
             DatePicker(
-                "Fecha",
+                "Date",
                 selection: $selectedDate,
                 displayedComponents: [.date]
             )

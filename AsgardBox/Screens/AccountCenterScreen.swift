@@ -14,7 +14,10 @@ import _AuthenticationServices_SwiftUI
 
 struct AccountCenterScreen: View {
 
+    @Environment(\.dismiss) private var dismiss
+
     @State var textMessage = ""
+    @State var textMessage2 = ""
     @State var deleteAccountDialogShow = false
 
     @State var name = ""
@@ -34,6 +37,15 @@ struct AccountCenterScreen: View {
     @State var birthDateString: String = ""
     @State var birthDate: Date = Date.now
     @State var isMale = true
+    @State var presentsWelcomeMessage = false
+    
+    var testPeriod = ISO8601DateFormatter().date(from: "2026-09-02T00:00:00Z")! > Date.now
+    
+    
+    /**
+     let formato = ISO8601DateFormatter()
+     let fechaDesdeTexto = formato.date(from: "2026-06-15T10:30:00Z")
+     */
 
     let myAuth2 = MyAuth2()
 
@@ -46,26 +58,16 @@ struct AccountCenterScreen: View {
                 result: { user in
                     if let user = user {
                         theUser = user
+                        updateUI()
+                        textMessage = ""
 
-                    } else {
-                        myAuth2.signInAnonymously {
-                            isError,
-                            message in
-
-                            print("error \(message)")
-
-                        }
-                        theUser = User.anonymous
                     }
-                    name = theUser!.name
-                    surname = theUser!.surname
                 }
             )
         }
     }
 
-    init() {
-
+    func updateUI() {
         if theUser != nil {
             name = theUser!.name
             surname = theUser!.surname
@@ -80,8 +82,33 @@ struct AccountCenterScreen: View {
             specialNeeds = theUser!.specialNeeds
             birthDateString = theUser!.birthDate
             isMale = gender == "Male"
+            email = theUser!.email
+
+            if let bd = birthDateString.toISO8601Date {
+                birthDate = bd
+            }
+
+        } else {
+            name = ""
+            surname = ""
+            cellPhone = ""
+            chronicDiseases = ""
+            gender = ""
+            goals = ""
+            physicalCondition = ""
+            medicaments = ""
+            medicalRestrictions = ""
+            objectives = ""
+            specialNeeds = ""
+            birthDateString = ""
+            isMale = gender == "Male"
+            email = ""
 
         }
+    }
+
+    init() {
+        updateUI()
     }
 
     var body: some View {
@@ -95,7 +122,8 @@ struct AccountCenterScreen: View {
                 }
 
             if !name.isEmpty {
-                Text("Welcome" + " \(name) " + "\(surname)")
+                let welcome = String(localized: "Welcome \(name) \(surname)")
+                Text(welcome)
             }
 
             Text(textMessage)
@@ -132,6 +160,15 @@ struct AccountCenterScreen: View {
 
                                     if !isError {
                                         loadByID()
+                                        textMessage2 = String(
+                                            localized:
+                                                "To improve your experience using this application, we invite you to complete your profile details. Thank you!"
+                                        )
+
+                                        /*
+                                         Por favor, para mejorar su experiencia en el uso de esta aplicación, le invitamos a completar los datos de su perfil. ¡Gracias!
+                                         */
+
                                     }
 
                                 }
@@ -154,12 +191,14 @@ struct AccountCenterScreen: View {
                 myAuth2.handleGoogleSignIn {
                     isError,
                     message in
-                    textMessage = "Es error: \(isError). Message: \(message)"
-                    print(textMessage)
-
-                    if !isError {
+                    if isError {
+                        textMessage =
+                            "Es error: \(isError). Message: \(message)"
+                        print(textMessage)
+                    } else {
                         loadByID()
                     }
+
                 }
             })
             .frame(height: 50)
@@ -174,6 +213,8 @@ struct AccountCenterScreen: View {
                         myAuth2.signOut { _, _ in
                             theUser = nil
                             loadByID()
+                            textMessage = String(localized: "Session closed")
+                            updateUI()
                         }
 
                     } label: {
@@ -181,51 +222,33 @@ struct AccountCenterScreen: View {
                     }
 
                     Button {
-                        myAuth2.deleteAccount {
-                            error in
-                        }
+                        deleteAccountDialogShow = true
                     } label: {
                         Text("Delete account")
                     }
 
-                    Button("Delete account") {
-
-                    }
-                   
-                        
-                        
-                        
-                        //"Are you sure?",
-                        //isPresented: $deleteAccountDialogShow
-                    
-                        
-                    
-
                 }
 
                 Section("My profile") {
+                    Text(textMessage2)
                     TextField("Name", text: $name)
                     TextField("Surname", text: $surname)
                     TextField("email", text: $email)
                     TextField("Cell phone", text: $cellPhone)
                     TextField(
-                        "medicalRestrictions",
+                        "Medical restrictions",
                         text: $medicalRestrictions
                     )
-                    TextField("medicaments", text: $medicaments)
-                    TextField("objectives", text: $objectives)
-                    TextField(
-                        "medicalRestrictions",
-                        text: $medicalRestrictions
-                    )
-                    TextField("physicalCondition", text: $physicalCondition)
-                    TextField("specialNeeds", text: $specialNeeds)
-                    Toggle("Gender male/female", isOn: $isMale)
-                        .onChange(of: isMale) { newValue, oldValue in
-                            gender = newValue ? "Female" : "Male"
-                        }
+                    TextField("Medicaments", text: $medicaments)
+                    TextField("Objectives", text: $objectives)
+                    TextField("Physical condition", text: $physicalCondition)
+                    TextField("Special needs", text: $specialNeeds)
+
+                    GenderPickerBox(gender: $gender)
+                        .frame(height: 80)
+
                     DatePicker(
-                        "Fecha",
+                        "Birth day",
                         selection: $birthDate,
                         displayedComponents: .date
                     )
@@ -234,7 +257,9 @@ struct AccountCenterScreen: View {
 
                         birthDateString = birthDate.toISO8601String
 
+                        let userId = Auth.auth().currentUser?.uid ?? "x"
                         let user = User(
+                            id: userId,
                             name: $name.wrappedValue,
                             surname: $surname.wrappedValue,
                             chronicDiseases: $chronicDiseases.wrappedValue,
@@ -242,9 +267,9 @@ struct AccountCenterScreen: View {
                             cellPhone: $cellPhone.wrappedValue,
                             gender: $gender.wrappedValue,
                             goals: $goals.wrappedValue,
-                            isAdministrator: false,
+                            isAdministrator: testPeriod,
                             isStudent: true,
-                            isTeacher: false,
+                            isTeacher: testPeriod,
                             medicalRestrictions: $medicalRestrictions
                                 .wrappedValue,
                             medicaments: $medicaments.wrappedValue,
@@ -256,10 +281,10 @@ struct AccountCenterScreen: View {
                             teachers: []
                         )
 
-                        let userId = Auth.auth().currentUser?.uid ?? "x"
                         user.save(id: userId)
-
                         theUser = user
+
+                        textMessage = String(localized: "User saved")
 
                     }
 
@@ -270,6 +295,29 @@ struct AccountCenterScreen: View {
             if theUser != nil {
                 loadByID()
             }
+        }
+        .confirmationDialog(
+            "Are you sure?",
+            isPresented: $deleteAccountDialogShow,
+            titleVisibility: .visible
+        ) {
+            // 4. Botones de acción dentro del bloque
+            Button("Yes, delete it!", role: .destructive) {
+                myAuth2.deleteAccount { _ in
+                    print("deleting account...")
+                    textMessage = "Account deleted"
+                    myAuth2.signOut { _, _ in
+                        theUser = nil
+                        updateUI()
+                    }
+                }
+            }
+
+            Button("Cancel", role: .cancel) {
+                deleteAccountDialogShow = false
+            }
+        } message: {
+            Text("This action can't be undone!")
         }
 
     }

@@ -20,6 +20,12 @@ struct WorkoutPlanScreen: View {
 
         ScrollView {
             VStack {
+                if workoutPlans.count == 0 {
+                    Text(
+                        "The routines assigned by your instructor during class are shown here."
+                    )
+                    .padding(8)
+                }
                 ForEach(workoutPlans, id: \.self) { wp in
                     WorkoutPlanCard(wp)
                 }
@@ -28,11 +34,12 @@ struct WorkoutPlanScreen: View {
         .onAppear {
             Task {
                 do {
+                    let userId = User.userId ?? ""
                     workoutPlans = try await MyContent.load(
                         path: Paths.Firestore.workoutPlans,
                         filter: Filter.whereField(
                             "userId",
-                            isEqualTo: User.userId ?? ""
+                            isEqualTo: userId
                         )
                     )
                 } catch {

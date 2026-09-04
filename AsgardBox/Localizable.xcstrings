@@ -16,6 +16,26 @@
         }
       }
     },
+    "About you" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de ti"
+          }
+        }
+      }
+    },
+    "Access with email:" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acceder con email"
+          }
+        }
+      }
+    },
     "Account center" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -67,6 +87,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Información básica"
+          }
+        }
+      }
+    },
+    "Birth day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fecha de nacimiento"
           }
         }
       }
@@ -136,6 +166,26 @@
         }
       }
     },
+    "Check your email" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica tu email"
+          }
+        }
+      }
+    },
+    "Checking..." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Validando…"
+          }
+        }
+      }
+    },
     "Chronic Diseases" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -167,10 +217,28 @@
         }
       }
     },
-    "Continuar con Apple" : {
-
+    "Continue with Apple" : {
+      "comment" : "C",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continúe con Apple"
+          }
+        }
+      }
     },
-    "Continuar con Google" : {
+    "Continue with Google" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continúe con Google"
+          }
+        }
+      }
+    },
+    "Could not log out: %@" : {
 
     },
     "Course" : {
@@ -201,6 +269,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cursos"
+          }
+        }
+      }
+    },
+    "Create an account" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea una cuenta"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fecha"
           }
         }
       }
@@ -248,8 +336,45 @@
         }
       }
     },
+    "Do you already have an account?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Tienes una cuenta?"
+          }
+        }
+      }
+    },
+    "Don't have an account?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿No tienes cuenta aún?"
+          }
+        }
+      }
+    },
+    "Don't have an account? Register now!" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿No tienes cuenta aún? ¡Regístrate ya!"
+          }
+        }
+      }
+    },
     "email" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "email"
+          }
+        }
+      }
     },
     "Email" : {
       "extractionState" : "manual",
@@ -268,6 +393,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Correo electrónico:"
+          }
+        }
+      }
+    },
+    "Error" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error"
           }
         }
       }
@@ -292,16 +427,6 @@
         }
       }
     },
-    "Fecha" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fecha"
-          }
-        }
-      }
-    },
     "Female" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -309,6 +434,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mujer"
+          }
+        }
+      }
+    },
+    "Forgot your password?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Olvidaste la contraseña?"
           }
         }
       }
@@ -324,8 +459,25 @@
         }
       }
     },
-    "Gender male/female" : {
-
+    "Go to accounts center" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ir al centro de cuentas"
+          }
+        }
+      }
+    },
+    "Go to profile's editor" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ir al editor de perfil"
+          }
+        }
+      }
     },
     "Goals" : {
       "extractionState" : "manual",
@@ -391,6 +543,16 @@
         }
       }
     },
+    "HIGH" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alto"
+          }
+        }
+      }
+    },
     "Home" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -398,6 +560,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inicio"
+          }
+        }
+      }
+    },
+    "Information about data" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Información sobre tus datos"
           }
         }
       }
@@ -473,6 +645,16 @@
         }
       }
     },
+    "LOW" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajo"
+          }
+        }
+      }
+    },
     "Male" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -537,12 +719,6 @@
         }
       }
     },
-    "medicalRestrictions" : {
-
-    },
-    "medicaments" : {
-
-    },
     "Medicaments" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -584,8 +760,25 @@
         }
       }
     },
+    "MEDIUM" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medio"
+          }
+        }
+      }
+    },
     "My profile" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi perfil"
+          }
+        }
+      }
     },
     "Name" : {
       "extractionState" : "manual",
@@ -607,9 +800,6 @@
           }
         }
       }
-    },
-    "objectives" : {
-
     },
     "Objectives" : {
       "extractionState" : "manual",
@@ -653,6 +843,56 @@
         }
       }
     },
+    "Ok" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ok"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "or continue with" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "o continúa con"
+          }
+        }
+      }
+    },
+    "Password" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraseña"
+          }
+        }
+      }
+    },
+    "Personal information" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Información personal"
+          }
+        }
+      }
+    },
     "Physical condition" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -684,8 +924,35 @@
         }
       }
     },
-    "physicalCondition" : {
-
+    "Please enter your email and password." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor escribe tu email y contraseña."
+          }
+        }
+      }
+    },
+    "Please enter your email to reset your password." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor introduce tu email para resetear la contraseña."
+          }
+        }
+      }
+    },
+    "Profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil"
+          }
+        }
+      }
     },
     "Profile settings" : {
       "extractionState" : "manual",
@@ -694,6 +961,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editor de usuario"
+          }
+        }
+      }
+    },
+    "Registration required: To take advantage of this application's potential, you need to register. It is very simple and takes very little time. We invite you to please consider registering now. Registration is free." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se requiere registro: Para aprovechar el potencial de esta aplicación, es necesario registrarse. El proceso es muy sencillo y rápido. Le invitamos a registrarse ahora mismo. El registro es gratuito."
+          }
+        }
+      }
+    },
+    "Registration successful. You are now logged in." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registro exitoso, ya estás en sesión."
           }
         }
       }
@@ -835,6 +1122,16 @@
         }
       }
     },
+    "Session closed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesión cerrada"
+          }
+        }
+      }
+    },
     "Settings" : {
       "comment" : "A tab for settings options.",
       "isCommentAutoGenerated" : true,
@@ -843,6 +1140,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes"
+          }
+        }
+      }
+    },
+    "Sign in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accede"
           }
         }
       }
@@ -865,6 +1172,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iniciar con Google"
+          }
+        }
+      }
+    },
+    "Sign out" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar sesión"
+          }
+        }
+      }
+    },
+    "Sign up" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regístrate"
           }
         }
       }
@@ -912,9 +1239,6 @@
         }
       }
     },
-    "specialNeeds" : {
-
-    },
     "Students" : {
       "localizations" : {
         "es" : {
@@ -946,12 +1270,62 @@
         }
       }
     },
+    "Tap add button to create a new date." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulse el botón añadir para crear una cita"
+          }
+        }
+      }
+    },
+    "Tap add button to create a new measure." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulse el botón añadir para crear una medida"
+          }
+        }
+      }
+    },
     "Teachers" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Instructores"
+          }
+        }
+      }
+    },
+    "The email does not have a valid format." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El email no tiene un formato válido."
+          }
+        }
+      }
+    },
+    "The information gathered here allows you to track two important health metrics: Body Mass Index and body fat percentage. **We always recommend consulting your doctor to evaluate the results derived from this information**. Calculations are based on height and weight. We then apply formulas found in reference sources —such as Wikipedia—regarding Body Mass Index and body fat percentage. Measurements or calculations provided by this application should never be used to make decisions such as medical diagnoses." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La información recogida acá permite que hagas un seguimiento de dos parámetros importantes de salud: El índice de masa corporal y el índice de grasa corporal. **Recomendamos siempre consultar con su médico para evaluar los resultados de esta información**.\nLos cálculos se hacen a partir de la altura y el peso. Luego seguimos las fórmulas que se pueden encontrar en referencias tales como Wikipedia acerca del Índice de Masa Corporal y el Índice de grasa corporal. Nunca deben usarse las mediciones o cálculos ofrecidos por esta aplicación para tomar decisiones tales como diagnósticos médicos."
+          }
+        }
+      }
+    },
+    "The routines assigned by your instructor during class are shown here." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las rutinas asignadas por su instructor aparecerán aquí"
           }
         }
       }
@@ -978,12 +1352,12 @@
         }
       }
     },
-    "Up" : {
+    "To improve your experience using this application, we invite you to complete your profile details. Thank you!" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arriba"
+            "value" : "Por favor, para mejorar su experiencia en el uso de esta aplicación, le invitamos a completar los datos de su perfil. ¡Gracias!"
           }
         }
       }
@@ -993,7 +1367,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Actualzar"
+            "value" : "Actualizar"
           }
         }
       }
@@ -1034,7 +1408,37 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usuario"
+            "value" : "Usuario guardado"
+          }
+        }
+      }
+    },
+    "We have sent a confirmation link to %@. Please, check it before continuing" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hemos enviado un link de confirmación a %@. Por favor verifícalo antes de continuar"
+          }
+        }
+      }
+    },
+    "We have sent you an email to reset your password." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te hemos enviado un email para resetear la contraseña."
+          }
+        }
+      }
+    },
+    "We recommend completing your profile information to personalize your experience in this application." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recomendamos completar la información de tu perfil para personalizar la experiencia con esta appliación"
           }
         }
       }
@@ -1073,36 +1477,18 @@
         }
       }
     },
-    "Welcome0 %@ %@" : {
-      "extractionState" : "manual",
+    "Welcome %@ %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Welcome %1@ %2@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bienvenida %1$@%2$@"
-          }
-        }
-      }
-    },
-    "Welcome1 %@ %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Welcome %1@ %2@"
+            "value" : "Welcome %1$@ %2$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bienvenido %@ %@"
+            "value" : "Bienvenido %1$@ %2$@"
           }
         }
       }
@@ -1113,6 +1499,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editor de plan de trabajo"
+          }
+        }
+      }
+    },
+    "Yes, delete it!" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sí, elimínala."
+          }
+        }
+      }
+    },
+    "You are now logged in." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya estás en sesión."
+          }
+        }
+      }
+    },
+    "You have successfully logged out." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has cerrado la sesión"
           }
         }
       }

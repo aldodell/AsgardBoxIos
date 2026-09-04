@@ -47,23 +47,16 @@ struct AsgardBoxApp: App {
 
     var body: some Scene {
         WindowGroup {
+
             MainScreen()
                 .onOpenURL { url in
                     _ = GIDSignIn.sharedInstance.handle(url)
                 }.task {
                     if Auth.auth().currentUser != nil {
-                        User.loadUser(id: Auth.auth().currentUser!.uid) {
+                        let userId = Auth.auth().currentUser!.uid
+                        User.loadUser(id: userId) {
                             theUser = $0
                             print(theUser?.name ?? "Sin usuario")
-                        }
-                    } else {
-                        MyAuth2().signInAnonymously {
-                            isError,
-                            message in
-                            theUser = User.anonymous
-                            if !isError {
-                                print("Usuario anonimo")
-                            }
                         }
                     }
 
@@ -71,3 +64,8 @@ struct AsgardBoxApp: App {
         }
     }
 }
+
+/*
+
+
+ */

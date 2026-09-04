@@ -135,7 +135,7 @@ struct UserEditorScreen: View {
 
                 Button("Save") {
                     let user = User(
-
+                        id: id,
                         name: name,
                         surname: surname,
                         chronicDiseases: chronicDiseases,
@@ -152,10 +152,8 @@ struct UserEditorScreen: View {
                         physicalCondition: physicalCondition,
                         specialNeeds: specialNeeds,
                         birthDate: birthDate,
-
                         teachers: teachers
                     )
-
                     user.save(id: id)
                     snackBarMessage = "User saved"
 

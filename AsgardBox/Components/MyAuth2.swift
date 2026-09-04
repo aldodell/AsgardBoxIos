@@ -1,5 +1,4 @@
-import AuthenticationServices
-import CryptoKit
+
 //
 //  MyAuth2.swift
 //  AsgardBox
@@ -8,6 +7,8 @@ import CryptoKit
 //
 import FirebaseAuth
 import GoogleSignIn
+import AuthenticationServices
+import CryptoKit
 
 class MyAuth2 {
 
@@ -58,12 +59,10 @@ class MyAuth2 {
             result(true, error.localizedDescription)
         }
     }
-    
-    
-    
-/***
- Deleting an account
- */
+
+    /***
+     Deleting an account
+     */
     func deleteAccount(result: @escaping (Error?) -> Void) {
         Auth.auth().currentUser?.delete {
             error in
@@ -155,6 +154,14 @@ class MyAuth2 {
                 // Ejemplo: self.performSegue(withIdentifier: "toHomeScreen", sender: nil)
                 result(false, user.uid)
             }
+
+        }
+    }
+
+    //TODO: Falta por desarrollar
+    func forgotPassword(email: String) {
+
+        Auth.auth().sendPasswordReset(withEmail: email) {_ in 
 
         }
     }

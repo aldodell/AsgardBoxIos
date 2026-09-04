@@ -130,7 +130,7 @@ struct WorkoutPlanEditorScreen: View {
                             path: Paths.Firestore.workoutPlansTemplate
                         )
 
-                    selectedUserId = self.users.first!.id
+                    selectedUserId = self.users.first?.id ?? ""
 
                     loadWorkoutPlans()
 

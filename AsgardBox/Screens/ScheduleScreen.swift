@@ -15,7 +15,14 @@ struct ScheduleScreen: View {
     @State var courses: [Course] = []
     @State var timeBlocks: [TimeBlock] = []
 
+    @State var showRegistrationDialog = false
+    @State var goToAccountCenter = false
+
     var body: some View {
+
+        if appointments.count == 0 {
+            Text("Tap add button to create a new date.")
+        }
 
         SnackBar2($snackBarMessage) {
             FloatButton {
@@ -69,11 +76,15 @@ struct ScheduleScreen: View {
 
                 //Accion del boton Float
             } action: {
-
-               
-                let date = Date.now.midnigt.toISO8601String
                 
-            
+                guard User.userId != nil else {
+                    showRegistrationDialog = true
+                    return
+
+                }
+
+                let date = Date.now.midnigt.toISO8601String
+
                 let appointment = Appointment(
                     id: UUID().uuidString,
                     timeBlock: "",
@@ -87,6 +98,19 @@ struct ScheduleScreen: View {
                 appointments.append(appointment)
             }
 
+        }
+
+        .navigationDestination(isPresented: $goToAccountCenter) {
+            AccountCenterScreen2()
+        }
+
+        .alert(
+            "Registration required: To take advantage of this application's potential, you need to register. It is very simple and takes very little time. We invite you to please consider registering now. Registration is free.",
+            isPresented: $showRegistrationDialog
+        ) {
+            Button("Go to accounts center") {
+                goToAccountCenter = true
+            }
         }
         .onAppear {
             Task {

@@ -13,8 +13,23 @@ struct MeasurementsScreen: View {
 
     @State var measurements: [BodyMeasurement] = []
     @State var snackBarMessage: String = ""
+    @State var showInfoDialog = false
+
+    @State var showRegistrationDialog = false
+    @State var goToAccountCenter = false
 
     var body: some View {
+        if measurements.count == 0 {
+            Text("Tap add button to create a new measure.")
+        }
+
+        Button(
+            "Information about data",
+            systemImage: "info.circle"
+
+        ) {
+            showInfoDialog = true
+        }
 
         SnackBar2($snackBarMessage, duration: 1) {
             FloatButton {
@@ -27,13 +42,13 @@ struct MeasurementsScreen: View {
                                     Task {
                                         do {
                                             try await m.save()
-                                            snackBarMessage = "Guardado"
+                                            snackBarMessage = "Saved"
                                         } catch {
                                             print(error)
                                             snackBarMessage =
                                                 "Error saving \(error)"
                                         }
-                                       
+
                                     }
 
                                 },
@@ -52,7 +67,6 @@ struct MeasurementsScreen: View {
                                             snackBarMessage =
                                                 "Error deleting \(error)"
                                         }
-                                       
 
                                     }
 
@@ -60,9 +74,27 @@ struct MeasurementsScreen: View {
                             )
                         }
                     }
-                    Spacer(minLength: 100)
-                    Text("Up")
+                    Spacer(minLength: 200)
+
                 }
+
+                .navigationDestination(isPresented: $goToAccountCenter) {
+                    AccountCenterScreen2()
+                }
+
+                .alert(
+                    "Registration required: To take advantage of this application's potential, you need to register. It is very simple and takes very little time. We invite you to please consider registering now. Registration is free.",
+                    isPresented: $showRegistrationDialog
+                ) {
+                    Button("Go to accounts center") {
+                        goToAccountCenter = true
+                    }
+                }
+
+                .sheet(isPresented: $showInfoDialog) {
+                    MesurementExplicationSheet()
+                }
+
                 .onAppear {
                     Task {
                         if let userId = User.userId {
@@ -79,6 +111,12 @@ struct MeasurementsScreen: View {
                     }
                 }
             } action: {  // del FloatButton
+
+                guard User.userId != nil else {
+                    showRegistrationDialog = true
+                    return
+
+                }
 
                 if let userId = User.userId {
 

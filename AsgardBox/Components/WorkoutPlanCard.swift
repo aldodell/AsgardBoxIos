@@ -17,9 +17,10 @@ struct WorkoutPlanCard: View {
     private let daysAsName =
         Calendar.current.weekdaySymbols + Calendar.current.weekdaySymbols
 
+    @State private var intensity: String = ""
+
     init(_ workoutPlan: WorkoutPlan) {
         self.workoutPlan = workoutPlan
-
     }
 
     var body: some View {
@@ -41,7 +42,7 @@ struct WorkoutPlanCard: View {
             }
 
             LabeledContent("Intensity") {
-                Text(String(workoutPlan.intensity))
+                Text(intensity)
             }
 
             LabeledContent("Instructions") {
@@ -64,6 +65,27 @@ struct WorkoutPlanCard: View {
 
             }
             .id($namesOrNumbers.wrappedValue)
+
+        }
+        .onAppear {
+
+         
+
+            
+            switch workoutPlan.intensity {
+            case Intensity.LOW:
+                intensity = String(localized: "LOW")
+                break
+            case Intensity.MEDIUM:
+                intensity = String(localized: "MEDIUM")
+                break
+            case Intensity.HIGH:
+                intensity = String(localized: "HIGH")
+                break
+            default:
+                intensity = String(localized: "LOW")
+            }
+             
 
         }
     }

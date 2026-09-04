@@ -290,7 +290,7 @@ extension MyAuth {
             Button {
                 MyAuth().startSignInWithGoogleFlow(succes)
             } label: {
-                Label("Continuar con Google", image: "ios_neutral_rd_na")
+                Label("Continue with Google", image: "ios_neutral_rd_na")
                     .font(.headline)
                     .foregroundColor(.black)
                     .padding()
@@ -318,7 +318,7 @@ extension MyAuth {
             Button {
                 MyAuth().startSignInWithAppleFlow(succes)
             } label: {
-                Label("Continuar con Apple", systemImage: "apple.logo")
+                Label("Continue with Apple", systemImage: "apple.logo")
                     .font(.headline)
                     .foregroundColor(.white)
                     .padding()
@@ -337,7 +337,6 @@ extension MyAuth {
     VStack {
         MyAuth.AppleSignInButton()
         MyAuth.GoogleSignInButton()
-
     }
 }
 
